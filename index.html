@@ -500,18 +500,31 @@
     }
     .fresh-card {
       flex: 0 0 auto;
-      width: min(72vw, 220px);
+      width: 11.25rem;
       scroll-snap-align: start;
       border-radius: 0.5rem;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
     }
+    @media (min-width: 768px) {
+      .fresh-card { width: 12.5rem; }
+    }
+    .fresh-card .fresh-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0e0e14;
+    }
     .fresh-card img {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
-      aspect-ratio: 3 / 4;
+      height: 100%;
       object-fit: cover;
+      object-position: center center;
     }
     .fresh-card figcaption {
       padding: 0.65rem 0.75rem;
@@ -845,27 +858,39 @@
         <p class="lead reveal">Close-ups from the walls — scroll horizontally. Use arrow keys when focused.</p>
         <div class="fresh-scroller reveal" tabindex="0" role="region" aria-label="Recent shelf photos" id="fresh-scroller">
           <figure class="fresh-card">
-            <img src="assets/photos/19_edf8.jpg" width="1050" height="1400" loading="lazy" decoding="async" style="object-position: center 45%;" alt="Freddy Funko dressed as a Teenage Mutant Ninja Turtle figure">
+            <div class="fresh-card-media">
+              <img src="assets/photos/19_edf8.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Freddy Funko dressed as a Teenage Mutant Ninja Turtle figure">
+            </div>
             <figcaption>Freddy Funko · TMNT</figcaption>
           </figure>
           <figure class="fresh-card">
-            <img src="assets/photos/21_4668.jpg" width="640" height="1136" loading="lazy" decoding="async" style="object-position: center 40%;" alt="Fullmetal Alchemist anime Funko Pop on shelf">
+            <div class="fresh-card-media">
+              <img src="assets/photos/21_4668.jpg" width="640" height="1136" loading="lazy" decoding="async" alt="Fullmetal Alchemist anime Funko Pop on shelf">
+            </div>
             <figcaption>Anime · Fullmetal</figcaption>
           </figure>
           <figure class="fresh-card">
-            <img src="assets/photos/16_851c.jpg" width="1300" height="1300" loading="lazy" decoding="async" alt="Disney Hades Funko Pop">
+            <div class="fresh-card-media">
+              <img src="assets/photos/16_851c.jpg" width="1300" height="1300" loading="lazy" decoding="async" alt="Disney Hades Funko Pop">
+            </div>
             <figcaption>Disney · Hades</figcaption>
           </figure>
           <figure class="fresh-card">
-            <img src="assets/photos/20_3771.jpg" width="1050" height="1400" loading="lazy" decoding="async" style="object-position: center 50%;" alt="Stephen Curry Funko Pop">
+            <div class="fresh-card-media">
+              <img src="assets/photos/20_3771.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Stephen Curry Funko Pop">
+            </div>
             <figcaption>Sports · Steph Curry</figcaption>
           </figure>
           <figure class="fresh-card">
-            <img src="assets/photos/17_5fbe.jpg" width="1156" height="1400" loading="lazy" decoding="async" style="object-position: center 55%;" alt="Cooper Flagg Funko Pop detail">
+            <div class="fresh-card-media">
+              <img src="assets/photos/17_5fbe.jpg" width="1156" height="1400" loading="lazy" decoding="async" alt="Cooper Flagg Funko Pop detail">
+            </div>
             <figcaption>Sports · Cooper Flagg</figcaption>
           </figure>
           <figure class="fresh-card">
-            <img src="assets/photos/13_4524.jpg" width="1400" height="1050" loading="lazy" decoding="async" style="object-position: 60% 35%;" alt="One Piece Pop close-up on shelf">
+            <div class="fresh-card-media">
+              <img src="assets/photos/13_4524.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="One Piece Pop close-up on shelf">
+            </div>
             <figcaption>One Piece shelf</figcaption>
           </figure>
         </div>
