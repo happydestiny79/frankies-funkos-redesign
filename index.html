@@ -9,27 +9,21 @@
     :root {
       --bg-gallery: #08080b;
       --bg-card: #121218;
-      --bg-card-hover: #1a1a24;
       --accent-orange: #f57c20;
       --accent-orange-bright: #ff9a3c;
       --accent-purple: #7b3fa8;
-      --accent-purple-deep: #4a2570;
       --accent-green: #5ce62a;
       --text-primary: #f2f0eb;
       --text-muted: #b3b0a8;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --spotlight: rgba(255, 200, 120, 0.12);
-      --spotlight-bright: rgba(255, 200, 120, 0.22);
       --focus-ring: #5ce62a;
-      --header-h: 4.25rem;
       --mobile-bar-h: 3.5rem;
       color-scheme: dark;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -48,9 +42,7 @@
       color: var(--text-primary);
       padding-bottom: var(--mobile-bar-h);
     }
-    @media (min-width: 768px) {
-      body { padding-bottom: 0; }
-    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
 
     .skip-link {
       position: absolute;
@@ -63,10 +55,7 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .skip-link:focus {
-      left: 0.5rem;
-      top: 0.5rem;
-    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
 
     a { color: var(--accent-orange-bright); }
     a:hover { color: var(--accent-green); }
@@ -85,7 +74,7 @@
       border: 2px solid transparent;
       border-radius: 0.375rem;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-primary {
       background: linear-gradient(180deg, var(--accent-orange-bright), var(--accent-orange));
@@ -98,7 +87,7 @@
       box-shadow: 0 8px 32px rgba(245, 124, 32, 0.45);
       color: #1a0a00;
     }
-  .btn-secondary {
+    .btn-secondary {
       background: transparent;
       color: var(--text-primary);
       border-color: var(--accent-purple);
@@ -115,15 +104,17 @@
     }
 
     header.site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 1000;
-      background: rgba(8, 8, 11, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(8, 8, 11, 0.55);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
     }
     .header-inner {
-      max-width: 72rem;
+      max-width: 80rem;
       margin: 0 auto;
       padding: 0.75rem 1.25rem;
       display: flex;
@@ -132,37 +123,26 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .logo-link {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-    .logo-link img {
-      height: 3rem;
-      width: auto;
-    }
+    .logo-link { display: flex; text-decoration: none; }
+    .logo-link img { height: 2.75rem; width: auto; }
     nav.primary-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem 1.25rem;
+      gap: 0.5rem 1.1rem;
     }
     nav.primary-nav a {
-      color: var(--text-muted);
+      color: #e8e6e0;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
     nav.primary-nav a:hover,
-    nav.primary-nav a:focus-visible {
-      color: var(--accent-green);
-    }
-    .header-cta { flex-shrink: 0; }
-    .header-cta .btn { padding: 0.625rem 1rem; font-size: 0.8rem; }
-
-    @media (max-width: 640px) {
+    nav.primary-nav a:focus-visible { color: var(--accent-green); }
+    .header-cta .btn { padding: 0.625rem 1rem; font-size: 0.78rem; }
+    @media (max-width: 720px) {
       nav.primary-nav { width: 100%; justify-content: center; }
       .header-cta { width: 100%; }
       .header-cta .btn { width: 100%; }
@@ -170,23 +150,14 @@
 
     main { overflow-x: hidden; }
 
-    section {
-      padding: 3.5rem 1.25rem;
-    }
-  section .section-inner {
-      max-width: 72rem;
-      margin: 0 auto;
-    }
     .display {
       font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
     }
-    h1.display { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 1rem; }
     h2.display {
       font-size: clamp(1.75rem, 4.5vw, 2.5rem);
       margin: 0 0 1.25rem;
-      position: relative;
     }
     h2.display::after {
       content: "";
@@ -198,37 +169,122 @@
       border-radius: 2px;
     }
     .tagline {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--accent-green);
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
     }
-    .lead { font-size: 1.125rem; color: var(--text-muted); max-width: 42rem; }
+    .lead { font-size: 1.125rem; color: var(--text-muted); max-width: 44rem; }
+
+    section.block { padding: 3.5rem 1.25rem; }
+    .section-inner { max-width: 80rem; margin: 0 auto; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+    @supports (animation-timeline: view()) {
+      .reveal-timeline {
+        opacity: 0;
+        transform: translateY(28px);
+        animation: reveal-slide linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 40%;
+      }
+      @keyframes reveal-slide {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-timeline { animation: none; opacity: 1; transform: none; }
+      }
+    }
 
     /* Hero */
-    .hero {
+    .hero-full {
       position: relative;
-      padding-top: 2rem;
-      padding-bottom: 4rem;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: 6rem 1.25rem 4rem;
+      overflow: hidden;
+    }
+    .hero-full .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+    }
+    .hero-full .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, var(--spotlight-bright), transparent),
-        var(--bg-gallery);
+        linear-gradient(180deg, rgba(8, 8, 11, 0.72) 0%, rgba(8, 8, 11, 0.35) 40%, rgba(8, 8, 11, 0.92) 85%, var(--bg-gallery) 100%),
+        radial-gradient(ellipse 90% 60% at 70% 20%, rgba(123, 63, 168, 0.25), transparent);
     }
-    .hero-grid {
-      display: grid;
-      gap: 2rem;
-      align-items: center;
-    }
-    @media (min-width: 768px) {
-      .hero-grid { grid-template-columns: 1fr 1fr; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 80rem;
+      margin: 0 auto;
+      width: 100%;
     }
     .hero-logo {
-      max-width: 20rem;
-      width: 100%;
+      max-width: 14rem;
+      width: 55vw;
       height: auto;
-      filter: drop-shadow(0 8px 32px rgba(123, 63, 168, 0.4));
+      filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.65));
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 9vw, 4.75rem);
+      margin: 0 0 1rem;
+      max-width: 14ch;
+      text-shadow: 0 4px 48px rgba(0, 0, 0, 0.8);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-title {
+        animation: hero-title-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.2s;
+      }
+      .hero-tagline-anim {
+        animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.45s;
+      }
+      .hero-lead-anim {
+        animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.6s;
+      }
+      .hero-cta-anim {
+        animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.75s;
+      }
+    }
+    @keyframes hero-title-in {
+      from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
     }
     .hero-actions {
       display: flex;
@@ -236,37 +292,42 @@
       gap: 1rem;
       margin-top: 1.75rem;
     }
-    .hero-photo {
-      aspect-ratio: 4 / 3;
-      border-radius: 0.5rem;
-      border: 1px solid var(--border-subtle);
-      background:
-        linear-gradient(180deg, var(--spotlight) 0%, transparent 45%),
-        var(--bg-card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
 
     /* Experience */
+    .experience-split {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 900px) {
+      .experience-split { grid-template-columns: 1fr 1.1fr; }
+    }
+    .experience-photo {
+      position: relative;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 10 / 14;
+      max-height: 32rem;
+    }
+    .experience-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      display: block;
+    }
     .experience-list {
       display: grid;
-      gap: 1.25rem;
-      margin-top: 2rem;
+      gap: 1rem;
+      margin-top: 1.5rem;
     }
     @media (min-width: 640px) {
       .experience-list { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (min-width: 960px) {
-      .experience-list { grid-template-columns: repeat(4, 1fr); }
-    }
     .experience-item {
-      padding: 1.25rem;
+      padding: 1.15rem;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 0.5rem;
@@ -275,87 +336,185 @@
     .experience-item strong {
       display: block;
       color: var(--accent-orange-bright);
-      font-size: 1.05rem;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
-    /* Shelf grid */
-    .shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .shelf-card {
+    /* Shelves + spotlight */
+    .shelves-stage {
       position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      isolation: isolate;
+    }
+    .shelf-spotlight {
+      display: none;
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28rem;
+      height: 28rem;
+      margin: -14rem 0 0 -14rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 180, 80, 0.14) 0%, transparent 70%);
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+    @media (min-width: 1024px) and (pointer: fine) {
+      .shelves-stage.has-spotlight .shelf-spotlight { display: block; }
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 720px) {
+      .bento {
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: minmax(120px, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    .bento-tile {
+      position: relative;
       border-radius: 0.5rem;
       overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid var(--border-subtle);
+      min-height: 11rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: var(--bg-card);
     }
-    .shelf-card::before {
-      content: "";
+    .bento-tile:focus-within,
+    .bento-tile:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 154, 60, 0.2);
+      z-index: 2;
+    }
+    .bento-tile img {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 200, 120, 0.18) 0%, transparent 45%),
-        linear-gradient(180deg, var(--spotlight) 0%, transparent 55%);
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.35s ease, transform 0.35s ease;
     }
-    .shelf-card:hover,
-    .shelf-card:focus-within {
-      transform: translateY(-6px);
-      box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.5),
-        0 0 48px rgba(245, 124, 32, 0.08);
+    .bento-tile:hover img,
+    .bento-tile:focus-within img {
+      filter: brightness(1.12) saturate(1.05);
+      transform: scale(1.03);
     }
-    .shelf-card:hover::before,
-    .shelf-card:focus-within::before {
-      background:
-        radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 210, 130, 0.28) 0%, transparent 50%),
-        linear-gradient(180deg, var(--spotlight-bright) 0%, transparent 55%);
+    .bento-tile .tile-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2.5rem 1rem 1rem;
+      background: linear-gradient(180deg, transparent, rgba(8, 8, 11, 0.92));
+      font-weight: 900;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      letter-spacing: 0.02em;
     }
-    .shelf-card-inner {
-      padding: 1rem 1rem 1.25rem;
+    .bento-tile .tile-label span { color: var(--accent-green); }
+
+    .bento-tile--zone {
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      min-height: 9rem;
     }
-    .shelf-card h3 {
-      margin: 0 0 0.75rem;
+    .bento-tile--zone h3 {
+      margin: 0;
       font-size: 1.35rem;
       font-weight: 900;
-      color: var(--text-primary);
+      position: relative;
+      z-index: 1;
     }
-    .shelf-card h3 span {
-      color: var(--accent-green);
+    .bento-tile--marvel {
+      background: linear-gradient(145deg, #1a0508 0%, #8b1530 45%, #2d1045 100%);
     }
-    .photo-placeholder {
-      aspect-ratio: 1;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 40%),
-        #0e0e14;
-      border: 1px dashed rgba(255, 255, 255, 0.15);
-      border-radius: 0.25rem;
+    .bento-tile--starwars {
+      background: linear-gradient(145deg, #0a1420 0%, #2a4a6a 50%, #0d0d12 100%);
+    }
+    .bento-tile--vinyl {
+      background: linear-gradient(145deg, #120820 0%, #5a2d82 55%, #0a0a0f 100%);
+    }
+    .bento-tile--marvel h3 span { color: #ff6b6b; }
+    .bento-tile--starwars h3 span { color: #7ec8ff; }
+    .bento-tile--vinyl h3 span { color: var(--accent-green); }
+
+    @media (min-width: 720px) {
+      .t-disney-hero { grid-column: span 3; grid-row: span 2; min-height: 18rem; }
+      .t-onepiece-hero { grid-column: span 3; grid-row: span 2; min-height: 18rem; }
+      .t-marvel { grid-column: span 2; }
+      .t-starwars { grid-column: span 2; }
+      .t-vinyl { grid-column: span 2; }
+      .t-sports-hero { grid-column: span 4; grid-row: span 2; min-height: 16rem; }
+      .t-disney-2 { grid-column: span 2; }
+      .t-disney-3 { grid-column: span 2; }
+      .t-op-2 { grid-column: span 2; }
+      .t-op-3 { grid-column: span 2; }
+      .t-sports-2 { grid-column: span 2; }
+      .t-sports-3 { grid-column: span 2; }
+    }
+
+    .pos-09 { object-position: center 42%; }
+    .pos-10 { object-position: center 35%; }
+    .pos-11 { object-position: center 55%; }
+    .pos-12 { object-position: center 50%; }
+    .pos-13 { object-position: center 40%; }
+    .pos-14 { object-position: center 45%; }
+    .pos-15 { object-position: center 50%; }
+    .pos-16 { object-position: center center; }
+    .pos-17 { object-position: center 60%; }
+    .pos-18 { object-position: center 55%; }
+    .pos-20 { object-position: center 55%; }
+
+    /* Fresh strip */
+    #fresh { padding-top: 1rem; }
+    .fresh-scroller {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-align: center;
-      padding: 1rem;
+      gap: 0.85rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0.5rem 0 1rem;
+      margin: 0 -1.25rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      -webkit-overflow-scrolling: touch;
     }
-    .shelf-card p {
-      margin: 0.75rem 0 0;
-      font-size: 0.95rem;
+    .fresh-scroller:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .fresh-card {
+      flex: 0 0 auto;
+      width: min(72vw, 220px);
+      scroll-snap-align: start;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+    .fresh-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+    .fresh-card figcaption {
+      padding: 0.65rem 0.75rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
     /* Booking */
     #book {
       background:
         radial-gradient(ellipse 60% 80% at 100% 50%, rgba(123, 63, 168, 0.15), transparent),
-        radial-gradient(ellipse 50% 60% at 0% 80%, rgba(92, 230, 42, 0.06), transparent),
         var(--bg-gallery);
     }
     .booking-panel {
@@ -366,7 +525,6 @@
       background: var(--bg-card);
       border: 1px solid var(--accent-purple);
       border-radius: 0.5rem;
-      box-shadow: 0 0 60px rgba(123, 63, 168, 0.12);
     }
     @media (min-width: 768px) {
       .booking-panel { grid-template-columns: 1fr auto; align-items: center; }
@@ -376,19 +534,15 @@
       padding-left: 1.25rem;
       color: var(--text-muted);
     }
-    .booking-details li { margin-bottom: 0.35rem; }
     .policy-note {
       margin-top: 1.5rem;
       padding: 1rem 1.25rem;
       background: rgba(74, 37, 112, 0.35);
       border-left: 4px solid var(--accent-green);
-      border-radius: 0 0.25rem 0.25rem 0;
       font-size: 0.95rem;
       color: var(--text-muted);
     }
-    .policy-note strong { color: var(--text-primary); }
 
-    /* Shop */
     .shop-links {
       display: flex;
       flex-wrap: wrap;
@@ -396,12 +550,7 @@
       margin-top: 1.5rem;
       align-items: center;
     }
-    .social-placeholders {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .social-placeholder {
+    .social-link {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -409,10 +558,12 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 0.375rem;
-      color: var(--text-muted);
+      color: var(--text-primary);
       font-weight: 600;
       font-size: 0.9rem;
+      text-decoration: none;
     }
+    .social-link:hover { color: var(--accent-green); border-color: var(--accent-green); }
     .social-icon {
       width: 1.5rem;
       height: 1.5rem;
@@ -424,10 +575,9 @@
       font-weight: 800;
       color: #fff;
     }
-    .social-icon.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-icon.ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
     .social-icon.fb { background: #1877f2; }
 
-    /* Contact */
     .contact-grid {
       display: grid;
       gap: 2rem;
@@ -436,9 +586,23 @@
     @media (min-width: 768px) {
       .contact-grid { grid-template-columns: 1fr 1fr; }
     }
-    .contact-facts address {
+    .visit-card {
+      padding: 2rem 1.5rem;
+      background: linear-gradient(160deg, rgba(123, 63, 168, 0.2), var(--bg-card));
+      border: 1px solid var(--accent-purple);
+      border-radius: 0.5rem;
+      text-align: center;
+    }
+    .map-pin {
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0 auto 1rem;
+      color: var(--accent-orange-bright);
+    }
+    .visit-card address {
       font-style: normal;
-      line-height: 1.8;
+      font-size: 1.05rem;
+      line-height: 1.7;
     }
     .notice-box {
       margin-top: 1.25rem;
@@ -447,7 +611,6 @@
       border-radius: 0.375rem;
       background: rgba(245, 124, 32, 0.08);
       font-weight: 600;
-      color: var(--text-primary);
     }
     .form-mockup {
       padding: 1.5rem;
@@ -475,35 +638,38 @@
     .form-mockup input:focus-visible,
     .form-mockup textarea:focus-visible {
       outline: 3px solid var(--focus-ring);
-      outline-offset: 0;
       border-color: var(--accent-green);
     }
-    .form-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.75rem;
-    }
+    .form-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem; }
 
-    /* Footer */
     footer.site-footer {
       padding: 2.5rem 1.25rem;
       background: #050508;
       border-top: 1px solid var(--border-subtle);
     }
     .footer-inner {
-      max-width: 72rem;
+      max-width: 80rem;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1rem;
     }
-    .footer-inner a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+    .footer-inner a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
     .footer-inner a:hover { color: var(--accent-green); }
     .footer-copy { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+    .photo-credit {
+      width: 100%;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0.75rem 0 0;
+    }
 
-    /* Mobile sticky bar */
     .mobile-call-bar {
       position: fixed;
       bottom: 0;
@@ -511,27 +677,22 @@
       right: 0;
       z-index: 999;
       display: flex;
-      align-items: stretch;
       min-height: var(--mobile-bar-h);
       background: linear-gradient(180deg, #121218, #08080b);
       border-top: 2px solid var(--accent-purple);
       box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.6);
     }
-    @media (min-width: 768px) {
-      .mobile-call-bar { display: none; }
-    }
+    @media (min-width: 768px) { .mobile-call-bar { display: none; } }
     .mobile-call-bar a {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1rem;
+      padding: 0.75rem;
       font-weight: 800;
       font-size: 0.85rem;
       text-decoration: none;
       color: var(--text-primary);
-      text-align: center;
     }
     .mobile-call-bar a:first-child {
       border-right: 1px solid var(--border-subtle);
@@ -555,8 +716,9 @@
       <nav class="primary-nav" aria-label="Primary">
         <a href="#experience">The Experience</a>
         <a href="#shelves">Collector Shelves</a>
-        <a href="#book">Book a Showing</a>
-        <a href="#shop">Shop Online</a>
+        <a href="#fresh">Fresh</a>
+        <a href="#book">Book</a>
+        <a href="#shop">Shop</a>
         <a href="#visit">Visit</a>
       </nav>
       <div class="header-cta">
@@ -566,98 +728,146 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="section-inner hero-grid">
-        <div>
-          <img class="hero-logo" src="assets/logo.png" width="320" height="96" alt="">
-          <p class="tagline">Collectible Toys and Joys!</p>
-          <h1 class="display" id="hero-heading">Private Shopping Experience</h1>
-          <p class="lead">Step into Frankie's Funko Garage — a private collector's showroom with over 1,000 Funko Pops, themed zones, and no crowded aisles. Book your free hour to browse at your pace.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://www.frankiesfunkos.com/book-online">Book a Private Showing</a>
-            <a class="btn btn-secondary" href="#shelves">Explore the Shelves</a>
-          </div>
-        </div>
-        <div class="hero-photo" role="img" aria-label="Photo placeholder: interior of Frankie's Funko Garage showroom">
-          Photo placeholder — showroom interior
+    <section class="hero-full" id="top" aria-labelledby="hero-heading">
+      <img class="hero-bg" src="assets/photos/09_e1be.jpg" width="1050" height="1400" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <img class="hero-logo" src="assets/logo.png" width="320" height="96" alt="Frankie's Funkos">
+        <p class="tagline hero-tagline-anim">Collectible Toys and Joys!</p>
+        <h1 class="display hero-title" id="hero-heading">Private Shopping Experience</h1>
+        <p class="lead hero-lead-anim" style="max-width: 36rem; color: #e0ddd6;">Over 1,000 Funko Pops in Frankie's Funko Garage — themed walls, zero crowded aisles. Book your free hour and hunt new, vintage, and vaulted pieces at your pace.</p>
+        <div class="hero-actions hero-cta-anim">
+          <a class="btn btn-primary" href="https://www.frankiesfunkos.com/book-online">Book a Private Showing</a>
+          <a class="btn btn-secondary" href="#shelves">Explore the Shelves</a>
         </div>
       </div>
     </section>
 
-    <section id="experience" aria-labelledby="experience-heading">
+    <section class="block" id="experience" aria-labelledby="experience-heading">
       <div class="section-inner">
-        <h2 class="display" id="experience-heading">The Experience</h2>
-        <p class="lead">Frankie's Funko Garage is built for collectors who want time and space to hunt classics, vaulted pieces, and new releases — Marvel, Star Wars, One Piece, Disney, and more — with friendly expert staff ready to help.</p>
-        <div class="experience-list">
-          <div class="experience-item">
-            <strong>1,000+ Pops</strong>
-            A private showroom packed with figures to discover, not a big-box aisle shuffle.
+        <h2 class="display reveal reveal-timeline" id="experience-heading">The Experience</h2>
+        <div class="experience-split reveal">
+          <div>
+            <p class="lead">Frankie's Funko Garage is a private collector's showroom for unhurried hunts — classic vaulted grails, brand-new releases, Marvel and Star Wars corners, anime shelves, Disney displays, and more. Frankie also carries <strong style="color: var(--text-primary);">vinyl records</strong> and <strong style="color: var(--text-primary);">music posters</strong> alongside new and vintage Pops. Friendly expert staff know the walls and love talking shop.</p>
+            <div class="experience-list">
+              <div class="experience-item"><strong>1,000+ Pops</strong> New, vintage, and vaulted — a showroom, not a big-box shuffle.</div>
+              <div class="experience-item"><strong>Themed zones</strong> Lit shelf walls by fandom; walk straight to what you collect.</div>
+              <div class="experience-item"><strong>Private hour</strong> Free Private Shopping Time so you can focus on the grail hunt.</div>
+              <div class="experience-item"><strong>More than Pops</strong> Vinyl records and music posters for display-minded collectors.</div>
+            </div>
           </div>
-          <div class="experience-item">
-            <strong>Themed zones</strong>
-            Walk curated shelf areas by fandom — no maze of racks, just lit cubbies of what you love.
-          </div>
-          <div class="experience-item">
-            <strong>Private &amp; unhurried</strong>
-            Free one-hour Private Shopping Time so you can focus on the grail hunt.
-          </div>
-          <div class="experience-item">
-            <strong>Expert guidance</strong>
-            Friendly staff who know the collection and love talking shop with fellow collectors.
-          </div>
+          <figure class="experience-photo">
+            <img src="assets/photos/10_4fcc.jpg" width="640" height="1136" loading="lazy" decoding="async" class="pos-10" alt="Wide wall of TV and movie Funko Pops on display shelves in the garage">
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="shelves" aria-labelledby="shelves-heading">
+    <section class="block shelves-stage" id="shelves" aria-labelledby="shelves-heading">
+      <div class="shelf-spotlight" id="shelf-spotlight" aria-hidden="true"></div>
       <div class="section-inner">
-        <h2 class="display" id="shelves-heading">Collector Shelves</h2>
-        <p class="lead">The garage is organized into spotlighted zones. Hover or focus a cubby to see the shelf light up — just like walking the room after hours.</p>
-        <div class="shelf-grid" role="list">
-          <article class="shelf-card" role="listitem" tabindex="0">
-            <div class="shelf-card-inner">
-              <h3><span>Marvel</span></h3>
-              <div class="photo-placeholder" aria-hidden="true">Photo placeholder</div>
-              <p>Heroes, villains, and crossover grails from across the MCU and comics shelves.</p>
-            </div>
+        <h2 class="display reveal reveal-timeline" id="shelves-heading">Collector Shelves</h2>
+        <p class="lead reveal">After-hours gallery energy: asymmetric cubbies from Frankie's real Instagram shelves. Hover or focus a tile to brighten the display.</p>
+
+        <div class="bento reveal" role="list" aria-label="Themed collector zones">
+          <article class="bento-tile t-disney-hero" role="listitem" tabindex="0">
+            <img src="assets/photos/11_89f5.jpg" width="787" height="1400" loading="lazy" decoding="async" class="pos-11" alt="Nightmare Before Christmas Funko Pop shelves with Jack Skellington and related figures">
+            <p class="tile-label"><span>Disney</span> · Halloween</p>
           </article>
-          <article class="shelf-card" role="listitem" tabindex="0">
-            <div class="shelf-card-inner">
-              <h3><span>Star Wars</span></h3>
-              <div class="photo-placeholder" aria-hidden="true">Photo placeholder</div>
-              <p>From original trilogy classics to newer series — a galaxy of Pops in one cubby.</p>
-            </div>
+
+          <article class="bento-tile t-onepiece-hero" role="listitem" tabindex="0">
+            <img src="assets/photos/14_4b63.jpg" width="1400" height="1066" loading="lazy" decoding="async" class="pos-14" alt="Dense wall of One Piece Funko Pop figures on shelves">
+            <p class="tile-label"><span>One Piece</span></p>
           </article>
-          <article class="shelf-card" role="listitem" tabindex="0">
-            <div class="shelf-card-inner">
-              <h3><span>One Piece</span></h3>
-              <div class="photo-placeholder" aria-hidden="true">Photo placeholder</div>
-              <p>Anime collectors' corner for Straw Hat crew and vaulted exclusives.</p>
-            </div>
+
+          <article class="bento-tile bento-tile--zone bento-tile--marvel t-marvel" role="listitem" tabindex="0">
+            <h3><span>Marvel</span></h3>
           </article>
-          <article class="shelf-card" role="listitem" tabindex="0">
-            <div class="shelf-card-inner">
-              <h3><span>Disney</span></h3>
-              <div class="photo-placeholder" aria-hidden="true">Photo placeholder</div>
-              <p>Pixar, princesses, parks, and nostalgia — family favorites and hidden gems.</p>
-            </div>
+
+          <article class="bento-tile bento-tile--zone bento-tile--starwars t-starwars" role="listitem" tabindex="0">
+            <h3><span>Star Wars</span></h3>
           </article>
-          <article class="shelf-card" role="listitem" tabindex="0">
-            <div class="shelf-card-inner">
-              <h3><span>Vinyl &amp; Posters</span></h3>
-              <div class="photo-placeholder" aria-hidden="true">Photo placeholder</div>
-              <p>Beyond Pops: vinyl figures and poster picks for display-minded collectors.</p>
-            </div>
+
+          <article class="bento-tile bento-tile--zone bento-tile--vinyl t-vinyl" role="listitem" tabindex="0">
+            <h3>Vinyl &amp; <span>Posters</span></h3>
+          </article>
+
+          <article class="bento-tile t-sports-hero" role="listitem" tabindex="0">
+            <img src="assets/photos/18_b23e.jpg" width="1400" height="1400" loading="lazy" decoding="async" class="pos-18" alt="Sports Funko Pops including Cooper Flagg and Victor Wembanyama on display">
+            <p class="tile-label"><span>Sports</span></p>
+          </article>
+
+          <article class="bento-tile t-disney-2" role="listitem" tabindex="0">
+            <img src="assets/photos/12_2ccf.jpg" width="787" height="1400" loading="lazy" decoding="async" class="pos-12" alt="Nightmare Before Christmas Funko shelf with Sally and Oogie Boogie figures">
+            <p class="tile-label"><span>Disney</span></p>
+          </article>
+
+          <article class="bento-tile t-disney-3" role="listitem" tabindex="0">
+            <img src="assets/photos/16_851c.jpg" width="1300" height="1300" loading="lazy" decoding="async" class="pos-16" alt="Disney Hades Funko Pop figure on shelf">
+            <p class="tile-label"><span>Disney</span> · Hades</p>
+          </article>
+
+          <article class="bento-tile t-op-2" role="listitem" tabindex="0">
+            <img src="assets/photos/13_4524.jpg" width="1400" height="1050" loading="lazy" decoding="async" class="pos-13" alt="One Piece Funko Pop collection on lighted shelves">
+            <p class="tile-label"><span>One Piece</span></p>
+          </article>
+
+          <article class="bento-tile t-op-3" role="listitem" tabindex="0">
+            <img src="assets/photos/15_b219.jpg" width="640" height="1136" loading="lazy" decoding="async" class="pos-15" alt="Vertical shelf of One Piece Funko Pops">
+            <p class="tile-label"><span>One Piece</span></p>
+          </article>
+
+          <article class="bento-tile t-sports-2" role="listitem" tabindex="0">
+            <img src="assets/photos/17_5fbe.jpg" width="1156" height="1400" loading="lazy" decoding="async" class="pos-17" alt="Cooper Flagg and Victor Wembanyama Funko Pop figures">
+            <p class="tile-label"><span>Sports</span></p>
+          </article>
+
+          <article class="bento-tile t-sports-3" role="listitem" tabindex="0">
+            <img src="assets/photos/20_3771.jpg" width="1050" height="1400" loading="lazy" decoding="async" class="pos-20" alt="Stephen Curry Funko Pop on display">
+            <p class="tile-label"><span>Sports</span> · Curry</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="book" aria-labelledby="book-heading">
+    <section class="block" id="fresh" aria-labelledby="fresh-heading">
       <div class="section-inner">
-        <h2 class="display" id="book-heading">Book a Private Showing</h2>
-        <p class="lead">Reserve your <strong>Private Shopping Time</strong> — one hour, free — and shop the garage with dedicated attention from the team.</p>
-        <div class="booking-panel">
+        <h2 class="display reveal reveal-timeline" id="fresh-heading">Fresh on the shelf</h2>
+        <p class="lead reveal">Close-ups from the walls — scroll horizontally. Use arrow keys when focused.</p>
+        <div class="fresh-scroller reveal" tabindex="0" role="region" aria-label="Recent shelf photos" id="fresh-scroller">
+          <figure class="fresh-card">
+            <img src="assets/photos/19_edf8.jpg" width="1050" height="1400" loading="lazy" decoding="async" style="object-position: center 45%;" alt="Freddy Funko dressed as a Teenage Mutant Ninja Turtle figure">
+            <figcaption>Freddy Funko · TMNT</figcaption>
+          </figure>
+          <figure class="fresh-card">
+            <img src="assets/photos/21_4668.jpg" width="640" height="1136" loading="lazy" decoding="async" style="object-position: center 40%;" alt="Fullmetal Alchemist anime Funko Pop on shelf">
+            <figcaption>Anime · Fullmetal</figcaption>
+          </figure>
+          <figure class="fresh-card">
+            <img src="assets/photos/16_851c.jpg" width="1300" height="1300" loading="lazy" decoding="async" alt="Disney Hades Funko Pop">
+            <figcaption>Disney · Hades</figcaption>
+          </figure>
+          <figure class="fresh-card">
+            <img src="assets/photos/20_3771.jpg" width="1050" height="1400" loading="lazy" decoding="async" style="object-position: center 50%;" alt="Stephen Curry Funko Pop">
+            <figcaption>Sports · Steph Curry</figcaption>
+          </figure>
+          <figure class="fresh-card">
+            <img src="assets/photos/17_5fbe.jpg" width="1156" height="1400" loading="lazy" decoding="async" style="object-position: center 55%;" alt="Cooper Flagg Funko Pop detail">
+            <figcaption>Sports · Cooper Flagg</figcaption>
+          </figure>
+          <figure class="fresh-card">
+            <img src="assets/photos/13_4524.jpg" width="1400" height="1050" loading="lazy" decoding="async" style="object-position: 60% 35%;" alt="One Piece Pop close-up on shelf">
+            <figcaption>One Piece shelf</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="book" aria-labelledby="book-heading">
+      <div class="section-inner">
+        <h2 class="display reveal reveal-timeline" id="book-heading">Book a Private Showing</h2>
+        <p class="lead reveal">Reserve your <strong style="color: var(--text-primary);">Private Shopping Time</strong> — one hour, free — and shop the garage with dedicated attention.</p>
+        <div class="booking-panel reveal">
           <div class="booking-details">
             <p><strong style="color: var(--accent-orange-bright); font-size: 1.15rem;">Private Shopping Time</strong></p>
             <ul>
@@ -667,46 +877,49 @@
             </ul>
           </div>
           <div>
-            <a class="btn btn-primary" href="https://www.frankiesfunkos.com/book-online" style="width: 100%; max-width: 18rem;">Request to Book</a>
+            <a class="btn btn-primary" href="https://www.frankiesfunkos.com/book-online">Request to Book</a>
           </div>
         </div>
-        <div class="policy-note">
-          <strong>Before you book:</strong> Please provide at least a <strong>24-hour cancellation notice</strong> if your plans change. Children must be <strong>supervised</strong> during your visit. Full details are on our <a href="https://www.frankiesfunkos.com/policies">Policies</a> page.
+        <div class="policy-note reveal">
+          <strong style="color: var(--text-primary);">Before you book:</strong> Please provide at least a <strong>24-hour cancellation notice</strong> if your plans change. Children must be <strong>supervised</strong> during your visit. See <a href="https://www.frankiesfunkos.com/policies">Policies</a>.
         </div>
       </div>
     </section>
 
-    <section id="shop" aria-labelledby="shop-heading">
+    <section class="block" id="shop" aria-labelledby="shop-heading">
       <div class="section-inner">
-        <h2 class="display" id="shop-heading">Shop Online</h2>
-        <p class="lead">Can't make it to the garage? Browse select inventory on eBay and follow along on social.</p>
-        <div class="shop-links">
+        <h2 class="display reveal reveal-timeline" id="shop-heading">Shop Online</h2>
+        <p class="lead reveal">Browse select inventory on eBay and follow Frankie's Funkos on social for shelf updates.</p>
+        <div class="shop-links reveal">
           <a class="btn btn-secondary" href="https://www.ebay.com/str/legosandpops">Visit our eBay Store</a>
-          <div class="social-placeholders" aria-label="Social media placeholders">
-            <span class="social-placeholder">
-              <span class="social-icon ig" aria-hidden="true">IG</span>
-              Instagram (placeholder)
-            </span>
-            <span class="social-placeholder">
-              <span class="social-icon fb" aria-hidden="true">f</span>
-              Facebook (placeholder)
-            </span>
-          </div>
+          <a class="social-link" href="https://www.instagram.com/frankiesfunkos" rel="noopener noreferrer">
+            <span class="social-icon ig" aria-hidden="true">IG</span>
+            Instagram
+          </a>
+          <a class="social-link" href="https://www.facebook.com/frankiesfunkos" rel="noopener noreferrer">
+            <span class="social-icon fb" aria-hidden="true">f</span>
+            Facebook
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="visit" aria-labelledby="visit-heading">
+    <section class="block" id="visit" aria-labelledby="visit-heading">
       <div class="section-inner">
-        <h2 class="display" id="visit-heading">Visit &amp; Contact</h2>
+        <h2 class="display reveal reveal-timeline" id="visit-heading">Visit &amp; Contact</h2>
         <div class="contact-grid">
-          <div class="contact-facts">
-            <address>
-              <strong>Frankie's Funko Garage</strong><br>
-              5085 W 65th Ave<br>
-              Arvada, CO 80003
-            </address>
-            <p style="margin-top: 1rem;">
+          <div class="reveal">
+            <div class="visit-card">
+              <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+              </svg>
+              <address>
+                <strong>Frankie's Funko Garage</strong><br>
+                5085 W 65th Ave<br>
+                Arvada, CO 80003
+              </address>
+            </div>
+            <p style="margin-top: 1.25rem;">
               <strong>Open daily</strong> — appointments helpful.<br>
               Phone or text: <a href="tel:+17203535705">720-353-5705</a>
               (<a href="sms:+17203535705">text</a>)
@@ -715,7 +928,7 @@
               Currently we are <strong>not buying collections</strong> (rare exceptions may apply).
             </div>
           </div>
-          <div class="form-mockup" aria-labelledby="form-title">
+          <div class="form-mockup reveal" aria-labelledby="form-title">
             <h3 id="form-title" class="display" style="font-size: 1.25rem; margin-bottom: 1rem;">Contact form (mockup)</h3>
             <form action="#" method="get" onsubmit="return false;" aria-describedby="form-mock-note">
               <label for="contact-name">Name</label>
@@ -738,17 +951,10 @@
       <p class="footer-copy">© <span id="year"></span> Frankie's Funkos</p>
       <nav aria-label="Footer">
         <a href="https://www.frankiesfunkos.com/policies">Policies</a>
+        <a class="social-link" href="https://www.instagram.com/frankiesfunkos" style="border:none;padding:0;background:transparent;">Instagram</a>
+        <a class="social-link" href="https://www.facebook.com/frankiesfunkos" style="border:none;padding:0;background:transparent;">Facebook</a>
       </nav>
-      <div class="social-placeholders" aria-label="Social media placeholders">
-        <span class="social-placeholder">
-          <span class="social-icon ig" aria-hidden="true">IG</span>
-          Instagram
-        </span>
-        <span class="social-placeholder">
-          <span class="social-icon fb" aria-hidden="true">f</span>
-          Facebook
-        </span>
-      </div>
+      <p class="photo-credit">Photos: <a href="https://www.instagram.com/frankiesfunkos">@frankiesfunkos</a> on Instagram.</p>
     </div>
   </footer>
 
@@ -761,18 +967,54 @@
     (function () {
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) return;
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var canSpotlight = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches;
+      var shelves = document.getElementById("shelves");
+      var spotlight = document.getElementById("shelf-spotlight");
 
-      document.querySelectorAll(".shelf-card").forEach(function (card) {
-        card.addEventListener("mousemove", function (e) {
-          var rect = card.getBoundingClientRect();
-          var x = ((e.clientX - rect.left) / rect.width) * 100;
-          var y = ((e.clientY - rect.top) / rect.height) * 100;
-          card.style.setProperty("--mx", x + "%");
-          card.style.setProperty("--my", y + "%");
+      if (!reduced && canSpotlight && shelves && spotlight) {
+        shelves.classList.add("has-spotlight");
+        shelves.addEventListener("mousemove", function (e) {
+          var r = shelves.getBoundingClientRect();
+          spotlight.style.left = (e.clientX - r.left) + "px";
+          spotlight.style.top = (e.clientY - r.top) + "px";
         });
-      });
+        shelves.addEventListener("mouseleave", function () {
+          spotlight.style.opacity = "0";
+        });
+        shelves.addEventListener("mouseenter", function () {
+          spotlight.style.opacity = "1";
+        });
+      }
+
+      var revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window) || reduced) {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+
+      var scroller = document.getElementById("fresh-scroller");
+      if (scroller) {
+        scroller.addEventListener("keydown", function (e) {
+          var step = 240;
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            scroller.scrollLeft += step;
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            scroller.scrollLeft -= step;
+          }
+        });
+      }
     })();
   </script>
 </body>

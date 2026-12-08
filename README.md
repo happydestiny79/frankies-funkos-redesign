@@ -6,6 +6,7 @@ This repository holds a **static design concept** for a possible redesign of [Fr
 
 - `index.html` — single-page concept with inline CSS and JavaScript (no build step, no third-party libraries or fonts)
 - `assets/logo.png` — official Frankie's Funkos logo (used as provided)
+- `assets/photos/` — real shelf photos from [@frankiesfunkos on Instagram](https://www.instagram.com/frankiesfunkos)
 
 ## How to view locally
 
