@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Frankie's Funko Garage — private collector showroom in Arvada, CO. Book free Private Shopping Time among 1,000+ Funko Pops.">
   <title>Frankie's Funkos | Private Shopping Experience</title>
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!("IntersectionObserver" in window)) return;
+      document.documentElement.classList.add("js-reveal", "js-hero-motion");
+    })();
+  </script>
   <style>
     :root {
       --bg-gallery: #08080b;
@@ -181,32 +188,25 @@
     section.block { padding: 3.5rem 1.25rem; }
     .section-inner { max-width: 80rem; margin: 0 auto; }
 
-    /* Reveal */
+    /* Reveal — visible by default; hidden only when html.js-reveal is set by script */
     .reveal {
+      opacity: 1;
+      transform: none;
+    }
+    html.js-reveal .reveal:not(.is-visible) {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .reveal.is-visible {
+    html.js-reveal .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-    }
-    @supports (animation-timeline: view()) {
-      .reveal-timeline {
-        opacity: 0;
-        transform: translateY(28px);
-        animation: reveal-slide linear both;
-        animation-timeline: view();
-        animation-range: entry 5% entry 40%;
-      }
-      @keyframes reveal-slide {
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .reveal-timeline { animation: none; opacity: 1; transform: none; }
+      html.js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
     }
 
@@ -256,34 +256,43 @@
       max-width: 14ch;
       text-shadow: 0 4px 48px rgba(0, 0, 0, 0.8);
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-title {
-        animation: hero-title-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.2s;
-      }
-      .hero-tagline-anim {
-        animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.45s;
-      }
-      .hero-lead-anim {
-        animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.6s;
-      }
-      .hero-cta-anim {
-        animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.75s;
-      }
+    html.js-hero-motion .hero-title {
+      animation: hero-title-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.2s;
+    }
+    html.js-hero-motion .hero-tagline-anim {
+      animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.45s;
+    }
+    html.js-hero-motion .hero-lead-anim {
+      animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.6s;
+    }
+    html.js-hero-motion .hero-cta-anim {
+      animation: hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.75s;
     }
     @keyframes hero-title-in {
-      from {
+      0% {
         opacity: 0;
         transform: translateY(1.5rem);
         filter: blur(6px);
       }
-      to {
+      100% {
         opacity: 1;
         transform: translateY(0);
         filter: blur(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.js-hero-motion .hero-title,
+      html.js-hero-motion .hero-tagline-anim,
+      html.js-hero-motion .hero-lead-anim,
+      html.js-hero-motion .hero-cta-anim {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
       }
     }
     .hero-actions {
@@ -745,7 +754,7 @@
 
     <section class="block" id="experience" aria-labelledby="experience-heading">
       <div class="section-inner">
-        <h2 class="display reveal reveal-timeline" id="experience-heading">The Experience</h2>
+        <h2 class="display reveal" id="experience-heading">The Experience</h2>
         <div class="experience-split reveal">
           <div>
             <p class="lead">Frankie's Funko Garage is a private collector's showroom for unhurried hunts — classic vaulted grails, brand-new releases, Marvel and Star Wars corners, anime shelves, Disney displays, and more. Frankie also carries <strong style="color: var(--text-primary);">vinyl records</strong> and <strong style="color: var(--text-primary);">music posters</strong> alongside new and vintage Pops. Friendly expert staff know the walls and love talking shop.</p>
@@ -766,7 +775,7 @@
     <section class="block shelves-stage" id="shelves" aria-labelledby="shelves-heading">
       <div class="shelf-spotlight" id="shelf-spotlight" aria-hidden="true"></div>
       <div class="section-inner">
-        <h2 class="display reveal reveal-timeline" id="shelves-heading">Collector Shelves</h2>
+        <h2 class="display reveal" id="shelves-heading">Collector Shelves</h2>
         <p class="lead reveal">After-hours gallery energy: asymmetric cubbies from Frankie's real Instagram shelves. Hover or focus a tile to brighten the display.</p>
 
         <div class="bento reveal" role="list" aria-label="Themed collector zones">
@@ -832,7 +841,7 @@
 
     <section class="block" id="fresh" aria-labelledby="fresh-heading">
       <div class="section-inner">
-        <h2 class="display reveal reveal-timeline" id="fresh-heading">Fresh on the shelf</h2>
+        <h2 class="display reveal" id="fresh-heading">Fresh on the shelf</h2>
         <p class="lead reveal">Close-ups from the walls — scroll horizontally. Use arrow keys when focused.</p>
         <div class="fresh-scroller reveal" tabindex="0" role="region" aria-label="Recent shelf photos" id="fresh-scroller">
           <figure class="fresh-card">
@@ -865,7 +874,7 @@
 
     <section class="block" id="book" aria-labelledby="book-heading">
       <div class="section-inner">
-        <h2 class="display reveal reveal-timeline" id="book-heading">Book a Private Showing</h2>
+        <h2 class="display reveal" id="book-heading">Book a Private Showing</h2>
         <p class="lead reveal">Reserve your <strong style="color: var(--text-primary);">Private Shopping Time</strong> — one hour, free — and shop the garage with dedicated attention.</p>
         <div class="booking-panel reveal">
           <div class="booking-details">
@@ -888,7 +897,7 @@
 
     <section class="block" id="shop" aria-labelledby="shop-heading">
       <div class="section-inner">
-        <h2 class="display reveal reveal-timeline" id="shop-heading">Shop Online</h2>
+        <h2 class="display reveal" id="shop-heading">Shop Online</h2>
         <p class="lead reveal">Browse select inventory on eBay and follow Frankie's Funkos on social for shelf updates.</p>
         <div class="shop-links reveal">
           <a class="btn btn-secondary" href="https://www.ebay.com/str/legosandpops">Visit our eBay Store</a>
@@ -906,7 +915,7 @@
 
     <section class="block" id="visit" aria-labelledby="visit-heading">
       <div class="section-inner">
-        <h2 class="display reveal reveal-timeline" id="visit-heading">Visit &amp; Contact</h2>
+        <h2 class="display reveal" id="visit-heading">Visit &amp; Contact</h2>
         <div class="contact-grid">
           <div class="reveal">
             <div class="visit-card">
@@ -988,9 +997,15 @@
       }
 
       var revealEls = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window) || reduced) {
+
+      function revealAll() {
         revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      if (reduced || !("IntersectionObserver" in window)) {
+        revealAll();
       } else {
+        document.documentElement.classList.add("js-reveal", "js-hero-motion");
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -998,8 +1013,15 @@
               io.unobserve(entry.target);
             }
           });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
         revealEls.forEach(function (el) { io.observe(el); });
+        revealEls.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            el.classList.add("is-visible");
+          }
+        });
+        window.setTimeout(revealAll, 2000);
       }
 
       var scroller = document.getElementById("fresh-scroller");
