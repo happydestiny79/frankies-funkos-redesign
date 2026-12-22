@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Frankie's Funko Garage — private collector showroom in Arvada, CO. Book free Private Shopping Time among 1,000+ Funko Pops.">
   <title>Frankie's Funkos | Private Shopping Experience</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,6 +29,8 @@
       --border-subtle: rgba(255, 255, 255, 0.08);
       --focus-ring: #5ce62a;
       --mobile-bar-h: 3.5rem;
+      --header-offset: 4.5rem;
+      --hero-header-gap: 1rem;
       color-scheme: dark;
     }
 
@@ -130,8 +136,35 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .logo-link { display: flex; text-decoration: none; }
-    .logo-link img { height: 2.75rem; width: auto; }
+    .logo-link {
+      position: relative;
+      display: flex;
+      flex-shrink: 0;
+      text-decoration: none;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.4rem;
+    }
+    .logo-link::before {
+      content: "";
+      position: absolute;
+      inset: -0.45rem -0.65rem;
+      background: radial-gradient(ellipse 95% 110% at 50% 48%, rgba(6, 6, 9, 0.88) 0%, rgba(6, 6, 9, 0.45) 52%, transparent 78%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .logo-link img {
+      position: relative;
+      z-index: 1;
+      height: 2.65rem;
+      width: auto;
+      filter:
+        drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 20px rgba(0, 0, 0, 0.45));
+    }
+    @media (max-width: 720px) {
+      .logo-link img { height: 2.25rem; }
+      .logo-link::before { inset: -0.35rem -0.5rem; }
+    }
     nav.primary-nav {
       display: flex;
       flex-wrap: wrap;
@@ -150,9 +183,39 @@
     nav.primary-nav a:focus-visible { color: var(--accent-green); }
     .header-cta .btn { padding: 0.625rem 1rem; font-size: 0.78rem; }
     @media (max-width: 720px) {
-      nav.primary-nav { width: 100%; justify-content: center; }
-      .header-cta { width: 100%; }
-      .header-cta .btn { width: 100%; }
+      .header-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "logo cta"
+          "nav nav";
+        align-items: center;
+        padding: 0.5rem 1rem 0.55rem;
+        gap: 0.4rem 0.65rem;
+      }
+      .logo-link { grid-area: logo; }
+      .header-cta {
+        grid-area: cta;
+        width: auto;
+        justify-self: end;
+      }
+      .header-cta .btn {
+        width: auto;
+        padding: 0.5rem 0.7rem;
+        font-size: 0.68rem;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      nav.primary-nav {
+        grid-area: nav;
+        width: 100%;
+        justify-content: center;
+        gap: 0.3rem 0.55rem;
+      }
+      nav.primary-nav a {
+        font-size: 0.68rem;
+        letter-spacing: 0.03em;
+      }
     }
 
     main { overflow-x: hidden; }
@@ -216,8 +279,21 @@
       min-height: 100svh;
       display: flex;
       align-items: flex-end;
-      padding: 6rem 1.25rem 4rem;
+      padding: calc(var(--header-offset) + var(--hero-header-gap)) 1.25rem 4rem;
       overflow: hidden;
+    }
+    @media (max-width: 720px) {
+      .hero-full {
+        align-items: flex-start;
+        min-height: 100svh;
+        padding-bottom: 2.75rem;
+        --hero-header-gap: 1.15rem;
+      }
+    }
+    @media (min-width: 721px) {
+      .hero-full {
+        padding-top: max(6rem, calc(var(--header-offset) + 1.25rem));
+      }
     }
     .hero-full .hero-bg {
       position: absolute;
@@ -234,6 +310,7 @@
       z-index: 1;
       background:
         linear-gradient(180deg, rgba(8, 8, 11, 0.72) 0%, rgba(8, 8, 11, 0.35) 40%, rgba(8, 8, 11, 0.92) 85%, var(--bg-gallery) 100%),
+        radial-gradient(ellipse 100% 55% at 12% 88%, rgba(6, 6, 9, 0.55) 0%, transparent 68%),
         radial-gradient(ellipse 90% 60% at 70% 20%, rgba(123, 63, 168, 0.25), transparent);
     }
     .hero-content {
@@ -243,12 +320,33 @@
       margin: 0 auto;
       width: 100%;
     }
-    .hero-logo {
-      max-width: 14rem;
-      width: 55vw;
-      height: auto;
-      filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.65));
+    .hero-logo-wrap {
+      position: relative;
+      display: inline-block;
       margin-bottom: 1rem;
+      max-width: min(14rem, 62vw);
+    }
+    .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -14% -10%;
+      background: radial-gradient(ellipse 78% 72% at 50% 45%, rgba(5, 5, 8, 0.78) 0%, rgba(5, 5, 8, 0.4) 52%, transparent 76%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-logo {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      filter:
+        drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9))
+        drop-shadow(0 0 32px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 2px rgba(0, 0, 0, 0.85));
+    }
+    @media (min-width: 768px) {
+      .hero-logo-wrap { max-width: 15rem; }
     }
     .hero-title {
       font-size: clamp(2.5rem, 9vw, 4.75rem);
@@ -733,7 +831,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="logo-link" href="#top" aria-label="Frankie's Funkos home">
-        <img src="assets/logo.png" width="160" height="48" alt="Frankie's Funkos logo">
+        <img src="assets/logo-modern-vault-transparent.png" width="120" height="121" alt="Frankie's Funkos — Collector Vault Badge logo">
       </a>
       <nav class="primary-nav" aria-label="Primary">
         <a href="#experience">The Experience</a>
@@ -754,7 +852,9 @@
       <img class="hero-bg" src="assets/photos/09_e1be.jpg" width="1050" height="1400" alt="" fetchpriority="high" decoding="async">
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
-        <img class="hero-logo" src="assets/logo.png" width="320" height="96" alt="Frankie's Funkos">
+        <div class="hero-logo-wrap">
+          <img class="hero-logo" src="assets/logo-modern-vault-transparent.png" width="320" height="323" alt="Frankie's Funkos — Collector Vault Badge">
+        </div>
         <p class="tagline hero-tagline-anim">Collectible Toys and Joys!</p>
         <h1 class="display hero-title" id="hero-heading">Private Shopping Experience</h1>
         <p class="lead hero-lead-anim" style="max-width: 36rem; color: #e0ddd6;">Over 1,000 Funko Pops in Frankie's Funko Garage — themed walls, zero crowded aisles. Book your free hour and hunt new, vintage, and vaulted pieces at your pace.</p>
@@ -1000,6 +1100,20 @@
   <script>
     (function () {
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      var siteHeader = document.querySelector("header.site-header");
+      function syncHeaderOffset() {
+        if (!siteHeader) return;
+        document.documentElement.style.setProperty(
+          "--header-offset",
+          siteHeader.getBoundingClientRect().height + "px"
+        );
+      }
+      syncHeaderOffset();
+      window.addEventListener("resize", syncHeaderOffset);
+      if (typeof ResizeObserver !== "undefined" && siteHeader) {
+        new ResizeObserver(syncHeaderOffset).observe(siteHeader);
+      }
 
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var canSpotlight = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches;
